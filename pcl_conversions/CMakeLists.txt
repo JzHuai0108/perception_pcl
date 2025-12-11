@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(pcl_conversions)
 
+if(MSVC)
+  add_compile_options(/arch:AVX2 /fp:precise)
+endif()
+
 find_package(catkin REQUIRED COMPONENTS)
 
 find_package(PCL REQUIRED COMPONENTS common io)

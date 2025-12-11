@@ -10,6 +10,10 @@ else()
   set(CMAKE_CXX_STANDARD 14)
 endif()
 
+if(MSVC)
+  add_compile_options(/arch:AVX2 /fp:precise)
+endif()
+
 ## Find catkin packages
 find_package(catkin REQUIRED COMPONENTS
   dynamic_reconfigure

@@ -10,6 +10,10 @@ else()
   set(CMAKE_CXX_STANDARD 14)
 endif()
 
+if (MSVC AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  add_compile_options(-msse4.1 -msse4.2 -mssse3)
+endif()
+
 ## Find catkin packages
 find_package(catkin REQUIRED COMPONENTS
   dynamic_reconfigure
